@@ -165,6 +165,7 @@ lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
       ) -> (Test / sourceManaged).value
     ),
     libraryDependencies ++= Seq(
+      "com.google.guava" % "guava" % "33.8.0-jre" % "test",
       "com.google.protobuf" % "protobuf-java-util" % "4.37.0" % "test"
     )
   )
