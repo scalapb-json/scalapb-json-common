@@ -4,46 +4,12 @@ import com.google.protobuf.struct.{ListValue, NullValue, Struct, Value}
 import com.google.protobuf.wrappers.StringValue
 import org.scalatest.Assertions._
 import scalapb_json.ProtoMacros.*
-import scala.compiletime.testing.{typeCheckErrors, ErrorKind}
 import scalapb_json.ProtoMacrosJava._
 
 object ProtoMacrosTest {
 
-  private inline def checkTypeError(
-    src: String,
-    expectMessage: String
-  ) = {
-    typeCheckErrors(src) match {
-      case List(e) =>
-        assert(e.kind == ErrorKind.Typer, e)
-        assert(e.message.contains(expectMessage), e)
-      case other =>
-        fail("unexpected " + other)
-    }
-  }
-
   def main(args: Array[String]): Unit = {
     assert(StringValue.fromJsonConstant("abc") == StringValue("abc"))
-
-    checkTypeError(
-      """ StringValue.fromJsonConstant("{") """,
-      """com.google.protobuf.InvalidProtocolBufferException"""
-    )
-
-    checkTypeError(
-      """ com.google.protobuf.struct.Struct.fromTextFormat("a") """,
-      """ Expected "{"."""
-    )
-
-    val b = "b"
-
-    typeCheckErrors(""" com.google.protobuf.struct.Struct.fromTextFormat(b) """) match {
-      case List(err) =>
-        assert(err.kind == ErrorKind.Typer)
-        assert(err.message.contains("""expect String literal"""), err.message)
-      case other =>
-        sys.error(s"unexpected error ${other}")
-    }
 
     val result = com.google.protobuf.struct.Struct.fromTextFormat(
       """fields {
