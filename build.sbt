@@ -136,12 +136,7 @@ val forkScalaCompiler = Def.task {
 }
 
 val scalapbScala3Sources = Def.setting(
-  scalaBinaryVersion.value match {
-    case "2.12" =>
-      false
-    case _ =>
-      true
-  }
+  scalaBinaryVersion.value == "3"
 )
 
 lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
@@ -170,7 +165,8 @@ lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
       ) -> (Test / sourceManaged).value
     ),
     libraryDependencies ++= Seq(
-      "com.google.protobuf" % "protobuf-java-util" % "3.25.9" % "test"
+      "com.google.guava" % "guava" % "33.8.0-jre" % "test",
+      "com.google.protobuf" % "protobuf-java-util" % "4.37.0" % "test"
     )
   )
   .jsSettings(
@@ -280,10 +276,8 @@ lazy val tests = crossProject(JVMPlatform, JSPlatform, NativePlatform)
     },
     Compile / mainClass := Some("scalapb_json.ProtoMacrosTest"),
     noPublish,
+    disableScala3,
     libraryDependencies += "org.scalatest" %% "scalatest-shouldmatchers" % scalatestVersion,
-  )
-  .platformsSettings(JSPlatform, NativePlatform)(
-    disableScala3
   )
   .jsSettings(
     Compile / scalaJSUseMainModuleInitializer := true,
