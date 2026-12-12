@@ -136,12 +136,7 @@ val forkScalaCompiler = Def.task {
 }
 
 val scalapbScala3Sources = Def.setting(
-  scalaBinaryVersion.value match {
-    case "2.12" =>
-      false
-    case _ =>
-      true
-  }
+  scalaBinaryVersion.value == "3"
 )
 
 lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
