@@ -281,7 +281,9 @@ lazy val tests = crossProject(JVMPlatform, JSPlatform, NativePlatform)
     Compile / mainClass := Some("scalapb_json.ProtoMacrosTest"),
     noPublish,
     libraryDependencies += "org.scalatest" %% "scalatest-shouldmatchers" % scalatestVersion,
-    disableScala3,
+  )
+  .platformsSettings(JSPlatform, NativePlatform)(
+    disableScala3
   )
   .jsSettings(
     Compile / scalaJSUseMainModuleInitializer := true,
